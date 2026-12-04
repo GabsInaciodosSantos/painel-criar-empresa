@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Criar minha empresa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: escritório pessoal de projeto, enxuto, nada repetido entre telas
+   IDEA carta celeste: a rota dos marcos é uma constelação, tarefas são órbitas, o "hoje" é o meridiano
+   PICTURE no Painel, a rota de 5 marcos-estrela enchendo de progresso; no Plano, cronograma ou quadro
+   COLOUR papel claro quente e branco, tinta quase preta, laranja vivo como acento; à noite, carvão quente
+   TYPE Red Hat Display 800 + Red Hat Text
+   LAYOUT barra lateral (dia, navegação, salvamento) + 4 telas: Painel, Plano, Diário, Gestão; no celular a lateral vira topo */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#16130f);--s1:light-dark(#ffffff,#211d18);--s2:light-dark(#f3efe7,#2b261f);--s3:light-dark(#e9e3d7,#373027);--line:light-dark(#e3ddd0,#3d362c);--ink:light-dark(#1a1611,#f5f0e8);--mute:light-dark(#6e665a,#b3a997);--acc:light-dark(#f2541b,#ff7a3d);--red:light-dark(#d4281c,#ff6b5b);--ok:light-dark(#0f9a73,#3ccf9e);--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);min-height:100%}
+body{font:15px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h2{font-size:18px;font-weight:800;margin-bottom:12px}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{cursor:pointer;border:0;background:none;border-radius:8px}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+a{color:var(--ink)}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+.side{background:var(--s1);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh}
+.brand{font:800 21px/1.1 "Red Hat Display";letter-spacing:-.02em}
+.brand small{display:block;font:500 13px "Red Hat Text";color:var(--mute);margin-top:4px;letter-spacing:0}
+.day{display:flex;align-items:center;background:var(--s2);border-radius:10px;padding:4px}
+.day button{width:40px;height:40px;font-size:20px;color:var(--mute)}
+.day button:hover:not(:disabled){background:var(--s3);color:var(--ink)}
+.day label{flex:1;text-align:center;font-size:13px;color:var(--mute)}
+.day input{width:2.8em;background:none;border:0;text-align:center;font:800 18px "Red Hat Display";-moz-appearance:textfield}
+.day input::-webkit-inner-spin-button{display:none}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{display:flex;justify-content:space-between;align-items:center;min-height:42px;padding:0 12px;color:var(--mute);text-align:left;font-weight:500}
+nav button:hover{background:var(--s2);color:var(--ink)}
+nav button[aria-current=true]{background:var(--s3);color:var(--ink);box-shadow:inset 3px 0 0 var(--acc)}
+nav em{font-style:normal;font-size:12px;border-radius:20px;padding:1px 8px;background:var(--red);color:var(--on);font-weight:600}
+.foot{margin-top:auto;display:grid;gap:8px}
+.ghost{min-height:36px;padding:0 12px;font-size:13px;color:var(--mute);border:1px solid var(--line)}
+.ghost:hover:not(:disabled){color:var(--ink);border-color:var(--mute)}
+.sv{font-size:12px;color:var(--mute)}
+main{padding:26px clamp(16px,3vw,40px) 56px;max-width:1320px;width:100%}
+.head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.head h1{font-size:30px;font-weight:800;margin-right:auto}
+.pri{background:var(--acc);color:var(--on);font-weight:600;min-height:40px;padding:0 16px}
+.pri:hover{filter:brightness(1.06)}
+.pan{background:var(--s1);border-radius:14px;padding:18px}
+.g2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.mut{color:var(--mute);font-size:14px}
+.obj{font-size:16px;max-width:70ch;margin:0 0 18px;color:var(--mute)}
+.obj b{color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--s1);border-radius:14px;margin-bottom:18px}
+.fg{padding:14px 16px;border-left:1px solid var(--line)}
+.fg:first-child{border-left:0}
+.fg b{display:block;font:800 clamp(22px,2.6vw,30px)/1.1 "Red Hat Display";white-space:nowrap}
+.fg small{color:var(--mute);font-size:13px}
+.fg .lt{color:var(--red)}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:6px 0 22px}
+.stn{position:relative;padding:44px 12px 0 0;cursor:pointer;text-align:left}
+.stn .tr{position:absolute;top:18px;left:0;right:0;height:6px;background:var(--s3);border-radius:3px}
+.stn .fi{position:absolute;top:18px;left:0;height:6px;background:var(--acc);border-radius:3px}
+.stn svg{position:absolute;top:4px;left:-4px;width:34px;height:34px}
+.stn b{display:block;font:700 15px/1.2 "Red Hat Display"}
+.stn span{display:block;font-size:13px;color:var(--mute)}
+.list{list-style:none;margin:0;padding:0}
+.it{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.it:first-child{border-top:0}
+.it .nm{cursor:pointer;line-height:1.3}
+.it .nm:hover{text-decoration:underline;text-underline-offset:3px}
+.it small{display:block;color:var(--mute);font-size:13px}
+.late{color:var(--red);font-weight:600}.soon{color:var(--acc);font-weight:600}
+.sb{width:24px;height:24px;border-radius:50%;border:2px solid var(--c);background:transparent;display:grid;place-items:center;flex:none;padding:0}
+.sb.fazendo{background:linear-gradient(90deg,var(--c) 50%,transparent 50%)}
+.sb.espera{border-style:dotted;background:color-mix(in srgb,var(--c) 22%,transparent)}
+.sb.feito{background:var(--c)}
+.sb.feito::after{content:"";width:9px;height:5px;border:solid var(--on);border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;background:var(--s1);border-radius:10px;padding:3px}
+.seg button{min-height:34px;padding:0 14px;color:var(--mute);font-size:14px}
+.seg button[aria-pressed=true]{background:var(--s3);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:32px;padding:0 11px;border-radius:20px;font-size:13px;color:var(--mute);background:var(--s1);border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=true]{color:var(--ink);border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--s1))}
+.scroll{overflow-x:auto}
+.gantt{--lab:360px;min-width:800px;position:relative;background:var(--s1);border-radius:14px;padding:8px 16px 12px}
+.axis,.row,.mrow{display:grid;grid-template-columns:var(--lab) minmax(0,1fr)}
+.axis{font-size:12px;color:var(--mute);height:30px}
+.trk{position:relative;height:100%}
+.tk{position:absolute;transform:translateX(-50%);white-space:nowrap;top:8px}
+.mrow{height:54px;border-bottom:1px solid var(--line)}
+.mrow .l{font:700 14px "Red Hat Display";align-self:center;color:var(--acc)}
+.ms{position:absolute;display:flex;align-items:center;gap:5px;font-size:12px;white-space:nowrap;transform:translateX(-11px);cursor:pointer}
+.ms svg{width:22px;height:22px;flex:none}
+.ms.r{flex-direction:row-reverse;transform:translateX(calc(-100% + 11px))}
+.ph{font:700 13px "Red Hat Display";padding:14px 0 4px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.ph i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.ph span{font:500 12px "Red Hat Text"}
+.row{min-height:38px;border-radius:8px}
+.row:hover{background:var(--s2)}
+.row .t{font-size:14px;line-height:1.3;padding:6px 14px 6px 4px;display:flex;gap:10px;align-items:center;cursor:pointer}
+.row.done .t span{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--line)}
+.b{position:absolute;top:calc(50% - 8px);height:16px;border-radius:8px;background:var(--c);min-width:8px;cursor:pointer}
+.b.feito{opacity:.35}
+.b.espera{background:repeating-linear-gradient(135deg,var(--c) 0 5px,color-mix(in srgb,var(--c) 35%,var(--s1)) 5px 10px)}
+.b.lt{box-shadow:0 0 0 2px var(--red)}
+.now{position:absolute;top:8px;bottom:12px;width:2px;background:var(--acc);z-index:2;pointer-events:none}
+.now span{position:absolute;top:2px;left:4px;font-size:11px;font-weight:600;color:var(--on);background:var(--acc);border-radius:4px;padding:0 5px;white-space:nowrap}
+.wip{margin:0 0 10px}
+.kb{display:grid;grid-template-columns:repeat(4,minmax(230px,1fr));gap:14px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--s1);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:380px}
+.col.over{outline:2px dashed var(--acc);outline-offset:-2px}
+.col.warn{box-shadow:inset 0 0 0 2px var(--red)}
+.col header{display:flex;align-items:center;gap:8px;padding:2px 2px 6px}
+.col h3{font-size:15px;font-weight:700}
+.col header em{font-style:normal;font-size:12px;color:var(--mute)}
+.col header button{margin-left:auto;width:32px;height:32px;color:var(--mute);font-size:20px}
+.kc{background:var(--s2);border-radius:10px;padding:10px 12px 10px 14px;cursor:grab;position:relative;font-size:14px;line-height:1.35}
+.kc::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--c)}
+.kc:hover{background:var(--s3)}
+.kc.drag{opacity:.35}
+.kc .m{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--mute)}
+.kc .mv{margin-left:auto;display:flex;gap:2px}
+.kc .mv button{width:30px;height:28px;color:var(--mute);background:var(--s1);font-size:12px}
+.kc .mv button:hover:not(:disabled){color:var(--ink)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;align-items:end}
+.full{grid-column:1/-1}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.in,.form input,.form select,.form textarea{background:var(--s2);border:1px solid var(--line);border-radius:8px;min-height:42px;padding:0 10px;width:100%}
+.form textarea{padding:8px 10px;min-height:70px}
+.wk{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:13px;padding:3px 0}
+.wk .bb{height:14px;background:var(--s2);position:relative;border-radius:4px}
+.wk .bb i{position:absolute;inset:0 auto 0 0;background:var(--mute);border-radius:4px}
+.wk .bb i.ok{background:var(--ok)}
+.wk .bb em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--acc)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:500}
+.x{width:32px;height:32px;color:var(--mute)}
+.x:hover{color:var(--red)}
+.cyc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}
+.cyc div{border-top:4px solid var(--s3);padding:8px 10px 0 0;font-size:14px;color:var(--mute)}
+.cyc div:first-child{border-color:var(--acc)}
+.cyc b{display:block;color:var(--ink);font-size:15px}
+.gate li{display:flex;gap:10px;align-items:center;padding:5px 0}
+.gate input{width:22px;height:22px;accent-color:var(--ok);flex:none}
+.verdict{font-weight:600;padding:8px 12px;border-radius:8px;display:inline-block;margin-top:8px;font-size:14px}
+.mx{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px;font-size:12px;color:var(--mute)}
+.mx .c{min-height:52px;border-radius:8px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px}
+.n{width:24px;height:24px;border-radius:50%;background:var(--s1);color:var(--ink);border:1px solid var(--line);display:inline-grid;place-items:center;font-size:12px;font-weight:600}
+.ri{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.fl{width:100%;background:none;border:0;border-radius:6px;padding:2px 6px;resize:none;line-height:1.4}
+.fl:hover,.fl:focus{background:var(--s3)}
+.fl.big{font-weight:600}.fl.sm{font-size:14px;color:var(--mute)}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0 6px}
+.ctl select{background:var(--s2);border:1px solid var(--line);border-radius:6px;font-size:13px;min-height:32px;padding:0 6px}
+.add{min-height:40px;width:100%;color:var(--mute);border:1px dashed var(--line);margin-top:8px}
+.add:hover{color:var(--ink);border-color:var(--mute)}
+.tot{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;margin-bottom:6px}
+.tot b{font:800 24px "Red Hat Display"}
+.pb{height:8px;border-radius:4px;background:var(--s2);overflow:hidden;margin:8px 0 6px}
+.pb i{display:block;height:100%;background:var(--ok)}
+.oi{display:grid;grid-template-columns:26px minmax(0,1fr) 6.5em 32px;gap:8px;align-items:center;padding:4px 0}
+.oi input[type=checkbox]{width:20px;height:20px;accent-color:var(--ok)}
+.val{text-align:right;font-variant-numeric:tabular-nums}
+details summary{cursor:pointer;font-weight:600;padding:4px 0}
+.dlg{position:fixed;inset:0;background:rgba(20,16,10,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.dlg.on{display:flex}
+.box{background:var(--s1);border:1px solid var(--line);border-radius:16px;width:min(580px,100%);max-height:92vh;overflow:auto}
+.box .hd{padding:18px 22px 12px;border-top:6px solid var(--c);border-radius:16px 16px 0 0}
+.box .bd{padding:0 22px 22px;display:grid;gap:14px}
+.box h2{font-size:22px;margin:4px 0 0}
+.stt{display:inline-flex;background:var(--s2);border-radius:10px;padding:3px;flex-wrap:wrap}
+.stt button{min-height:36px;padding:0 12px;color:var(--mute);font-size:14px}
+.stt button[aria-pressed=true]{background:var(--s3);color:var(--ink)}
+.btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btns .sp{flex:1}
+.ft{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--s3);padding:10px 16px;border-radius:10px;font-size:14px;z-index:10;display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px 16px}nav{grid-column:1/-1;flex-direction:row;overflow-x:auto}nav button{white-space:nowrap;gap:8px;flex:none}nav button[aria-current=true]{box-shadow:inset 0 -3px 0 var(--acc)}.foot{grid-column:1/-1;grid-template-columns:auto auto 1fr;align-items:center}.g2{grid-template-columns:1fr}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.fg:nth-child(4){border-left:0}.fg:nth-child(n+4){border-top:1px solid var(--line)}.gantt{--lab:210px;min-width:680px}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{border-left:0!important;border-top:1px solid var(--line)}.fg:nth-child(-n+2){border-top:0}.fg:nth-child(even){border-left:1px solid var(--line)!important}.route{grid-template-columns:1fr}.stn{padding:2px 0 16px 46px;min-height:58px}.stn .tr,.stn .fi{top:0;left:14px;width:6px!important;height:100%;right:auto}.stn .fi{height:var(--p)}.stn svg{top:0;left:0}.cyc{grid-template-columns:1fr 1fr;row-gap:12px}.head h1{font-size:26px;width:100%}}
+@media(prefers-reduced-motion:no-preference){.box{animation:up .16s ease-out}@keyframes up{from{transform:translateY(10px);opacity:0}}.stn .fi{transition:width .5s}}
+</style></head><body>
+<div id="root"><p style="padding:24px">Criar minha empresa</p></div>
+<script type="application/json" id="seed">{"v": 1, "dia": 0, "tarefas": [{"id": 1, "f": "F", "t": "Checar contrato CLT e código de conduta (exclusividade, conflito de interesses)", "i": 0, "d": 3, "dep": [], "s": "a fazer", "n": "Se o empregador puder ser cliente ou alvo de pesquisa, definir regra de recusa."}, {"id": 2, "f": "F", "t": "Buscar ANTARES e ACRUX no INPI (classes 35, 42 e 45)", "i": 0, "d": 5, "dep": [], "s": "fazendo", "n": "pePI > Marca > Radical. Mandar o PDF para análise."}, {"id": 3, "f": "F", "t": "Escolher o nome final", "i": 5, "d": 3, "dep": [2], "s": "a fazer", "n": "Nome feminino, misterioso, memorável. Aletheia está bloqueada."}, {"id": 4, "f": "F", "t": "Proposta de valor em uma página (problema, público, diferencial)", "i": 3, "d": 7, "dep": [], "s": "a fazer", "n": "Público: terceiro setor e setor público; secundário: empresas que vendem ao governo."}, {"id": 5, "f": "F", "t": "Definir os 3 serviços do cardápio (triagem, dossiê, monitoramento)", "i": 7, "d": 7, "dep": [4], "s": "a fazer", "n": ""}, {"id": 6, "f": "Q", "t": "Revisar o Protocolo PIA v1.1 para uso com cliente", "i": 0, "d": 10, "dep": [], "s": "a fazer", "n": "protocolo/protocolo_padrao_v1.md"}, {"id": 7, "f": "Q", "t": "Escolher novo case-piloto (organização sem conflito de interesses)", "i": 5, "d": 5, "dep": [], "s": "a fazer", "n": "FGV Projetos não pode ser usada como case."}, {"id": 8, "f": "Q", "t": "Executar o case-piloto completo com o protocolo", "i": 10, "d": 20, "dep": [7], "s": "a fazer", "n": ""}, {"id": 9, "f": "Q", "t": "Fechar modelo de relatório e ficha de caso", "i": 25, "d": 7, "dep": [8], "s": "a fazer", "n": "protocolo/modelo_relatorio.md"}, {"id": 10, "f": "M", "t": "Depositar a marca no INPI", "i": 8, "d": 5, "dep": [3], "s": "a fazer", "n": "Como pessoa física agora, ou como ME depois do CNPJ (desconto)."}, {"id": 11, "f": "M", "t": "Registrar domínio .com.br e e-mail profissional", "i": 8, "d": 3, "dep": [3], "s": "a fazer", "n": ""}, {"id": 12, "f": "M", "t": "Logo e identidade visual básica", "i": 13, "d": 14, "dep": [10], "s": "a fazer", "n": "Ideias: coruja de Minerva, estrela, prisma."}, {"id": 13, "f": "O", "t": "Precificar os 3 serviços (horas × valor-hora + margem)", "i": 14, "d": 7, "dep": [5], "s": "a fazer", "n": ""}, {"id": 14, "f": "O", "t": "Modelo de proposta comercial", "i": 21, "d": 5, "dep": [13], "s": "a fazer", "n": ""}, {"id": 15, "f": "O", "t": "Modelo de contrato de prestação de serviço com cláusula LGPD", "i": 21, "d": 10, "dep": [13], "s": "a fazer", "n": ""}, {"id": 16, "f": "J", "t": "Contratar contador (opção pelo Simples no ato do CNPJ)", "i": 30, "d": 5, "dep": [], "s": "espera", "n": "Guardado: estrutura_empresa/estrutura_empresa_v2.md"}, {"id": 17, "f": "J", "t": "Consulta de viabilidade na Prefeitura de São Paulo", "i": 35, "d": 3, "dep": [16], "s": "espera", "n": ""}, {"id": 18, "f": "J", "t": "Registro na JUCESP, CNPJ e opção pelo Simples (SLU)", "i": 38, "d": 7, "dep": [17], "s": "espera", "n": ""}, {"id": 19, "f": "J", "t": "CCM, e-CNPJ, conta PJ e emissor de NFS-e", "i": 45, "d": 7, "dep": [18], "s": "espera", "n": ""}, {"id": 20, "f": "J", "t": "Parecer LGPD com advogado", "i": 30, "d": 15, "dep": [], "s": "espera", "n": "Base: legítimo interesse; só atuação pública e profissional."}, {"id": 21, "f": "P", "t": "Página no LinkedIn e perfil pessoal reposicionado", "i": 20, "d": 5, "dep": [3], "s": "a fazer", "n": ""}, {"id": 22, "f": "P", "t": "Site de uma página (serviços, método, contato)", "i": 27, "d": 14, "dep": [11, 12], "s": "a fazer", "n": ""}, {"id": 23, "f": "P", "t": "Primeiro texto da newsletter Cabeça de Minerva", "i": 30, "d": 10, "dep": [8], "s": "a fazer", "n": ""}, {"id": 24, "f": "C", "t": "Lista de 30 contatos (ex-colegas da B3, advogados, compliance, ONGs)", "i": 14, "d": 7, "dep": [], "s": "a fazer", "n": ""}, {"id": 25, "f": "C", "t": "Oferecer 3 triagens-piloto com desconto em troca de depoimento", "i": 31, "d": 21, "dep": [13, 24], "s": "a fazer", "n": ""}, {"id": 26, "f": "C", "t": "Coletar depoimentos e atestados de capacidade técnica", "i": 52, "d": 14, "dep": [25], "s": "a fazer", "n": "Atestados contam em licitação."}, {"id": 27, "f": "C", "t": "Cadastro no SICAF e no PNCP", "i": 52, "d": 5, "dep": [19], "s": "espera", "n": "Depende do CNPJ."}, {"id": 28, "f": "C", "t": "Fechar o primeiro contrato pago", "i": 60, "d": 30, "dep": [25], "s": "a fazer", "n": ""}], "marcos": [{"t": "Nome definido", "task": 3}, {"t": "Case-piloto concluído", "task": 8}, {"t": "Oferta pronta para vender", "task": 15}, {"t": "Empresa aberta (CNPJ ativo)", "task": 19}, {"t": "Primeiro cliente pagante", "task": 28}], "riscos": [{"r": "Nome bloqueado no INPI", "p": "média", "i": "alto", "m": "Manter dois candidatos e só investir em logo depois da busca.", "s": "aberto"}, {"r": "Conflito com o empregador CLT", "p": "média", "i": "alto", "m": "Ler contrato e código de conduta; recusar clientes ligados ao empregador.", "s": "aberto"}, {"r": "Risco jurídico ou de reputação ao pesquisar pessoas", "p": "média", "i": "alto", "m": "Parecer LGPD, só atuação pública e profissional, seguir o protocolo.", "s": "aberto"}, {"r": "Poucos contatos para os primeiros clientes", "p": "alta", "i": "alto", "m": "Triagens-piloto, parcerias com advogados e compliance, conteúdo.", "s": "aberto"}, {"r": "Pouco tempo livre por causa do emprego", "p": "alta", "i": "médio", "m": "Reservar blocos fixos por semana e revisar o painel aos domingos.", "s": "aberto"}, {"r": "Falta de um case próprio para mostrar", "p": "média", "i": "médio", "m": "Case-piloto com organização pública e sem conflito.", "s": "aberto"}], "decisoes": [{"dia": "antes", "d": "Categoria do serviço: inteligência institucional", "w": "Termo due diligence rejeitado para comunicação."}, {"dia": "antes", "d": "FGV Projetos fora do portfólio", "w": "Conflito de interesses; os arquivos ficam guardados."}, {"dia": "antes", "d": "Público principal: terceiro setor e setor público", "w": "Empresas que vendem ao governo como público secundário."}, {"dia": "antes", "d": "Aletheia descartada como marca", "w": "Bloqueada no INPI; vira conceito ou manifesto."}, {"dia": "0", "d": "Oficialização jurídica em espera", "w": "Plano guardado (SLU, Simples, Fator R) até o restante amadurecer."}], "orc": [{"t": "Depósito de marca no INPI (1 classe, com desconto)", "v": 142, "pg": false}, {"t": "Domínio .com.br (1 ano)", "v": 40, "pg": false}, {"t": "E-mail profissional (12 meses)", "v": 400, "pg": false}, {"t": "Logo e identidade visual", "v": 800, "pg": false}, {"t": "Hospedagem do site (12 meses)", "v": 300, "pg": false}, {"t": "Registro na JUCESP (ME)", "v": 220, "pg": false}, {"t": "Taxa de fiscalização da Prefeitura de SP (TFE, anual)", "v": 300, "pg": false}, {"t": "Certificado digital e-CNPJ", "v": 200, "pg": false}, {"t": "Contador (12 meses)", "v": 2400, "pg": false}, {"t": "Parecer LGPD com advogado", "v": 1500, "pg": false}], "obj": "Abrir e validar uma consultoria de inteligência institucional: nome e marca protegidos, método testado num case próprio, oferta com preço e os primeiros clientes pagantes, no ritmo de quem tem emprego CLT.", "meta": 6, "regras": [{"t": "No máximo 3 tarefas em Fazendo ao mesmo tempo."}, {"t": "Revisão de 15 minutos todo domingo: atualizar o dia, o quadro e o Diário."}, {"t": "Semana ruim: uma sessão já conta. Três semanas zeradas: replanejar sem culpa."}, {"t": "Pronto = entregável salvo na pasta do projeto, não só a ideia."}, {"t": "Nada de gastar com logo, site ou CNPJ antes de o nome passar no INPI."}], "sprint": {"n": 1, "d": 0, "o": "Checar contrato CLT, buscar ANTARES e ACRUX no INPI e escrever a proposta de valor"}}</script>
+<script>{
+const FASES={F:["Fundação","#0ea5a0"],Q:["Método","#8b5cf6"],M:["Marca","#e0a800"],O:["Oferta","#2f80ed"],J:["Jurídico","#e5484d"],P:["Presença","#e8479b"],C:["Clientes","#5b5bd6"]};
+const COLS=["a fazer","fazendo","espera","feito"],STL={"a fazer":"A fazer","fazendo":"Fazendo","espera":"Em espera","feito":"Feito"};
+const VIEWS=[["painel","Painel"],["plano","Plano"],["diario","Diário"],["gestao","Gestão"]];
+const P3=["baixa","média","alta"],I3=["baixo","médio","alto"],MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const GATE=[["n","Nome escolhido e busca no INPI sem conflito"],["c","Contrato CLT sem impedimento"],["o","Oferta e preço definidos"],["p","Primeiro cliente ou piloto em vista"],["r","Reserva para 6 meses de custos fixos"]];
+const WIP=3;
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl=n=>"R$ "+Number(n||0).toLocaleString("pt-BR",{maximumFractionDigits:0});
+const fmtH=h=>(Math.round(h*10)/10).toLocaleString("pt-BR");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const pd=s=>{const[a,b,c]=String(s).split("-").map(Number);return new Date(a,b-1,c)};
+const SEED=JSON.parse(document.getElementById("seed").textContent);
+function norm(o){const s=Object.assign({obj:"",meta:6,d0:"",dia:0,tarefas:[],marcos:[],riscos:[],decisoes:[],orc:[],log:[],retros:[],sprint:{n:1,d:0,o:""},gate:{},regras:[],sim:{h:20,vh:150,mg:30,imp:6},at:0},JSON.parse(JSON.stringify(o)));s.v=4;s.tarefas.forEach(t=>{if(!COLS.includes(t.s))t.s=t.s==="bloqueado"||t.s==="terceiros"?"espera":"a fazer"});return s}
+let S=norm(SEED),hist=[],ref=null,saveT=null,saving=false,again=false,view=(location.hash||"").slice(1),mode="g",fil=new Set(),edit=null;
+if(!VIEWS.some(v=>v[0]===view))view="painel";
+try{const l=JSON.parse(localStorage.getItem("cme4")||"null");if(l&&l.v===4)S=norm(l)}catch(e){}
+const root=document.getElementById("root");
+const dayNow=()=>S.d0?Math.max(0,Math.round((pd(today())-pd(S.d0))/864e5)):S.dia;
+const fim=t=>t.i+t.d,byId=id=>S.tarefas.find(t=>t.id===id);
+const late=t=>t.s!=="feito"&&t.s!=="espera"&&fim(t)<dayNow();
+const soon=t=>t.s!=="feito"&&t.s!=="espera"&&!late(t)&&t.i<=dayNow()+7&&fim(t)>=dayNow();
+const vis=t=>!fil.size||fil.has(t.f);
+const sev=r=>(P3.indexOf(r.p)+1)*(I3.indexOf(r.i)+1);
+const active=()=>S.tarefas.filter(t=>t.s!=="espera");
+const pct=L=>{L=L.filter(t=>t.s!=="espera");const T=L.reduce((a,t)=>a+t.d,0);return T?L.filter(t=>t.s==="feito").reduce((a,t)=>a+t.d,0)/T:0};
+const hrsT=id=>S.log.filter(l=>l.t===id).reduce((a,l)=>a+l.m,0)/60;
+const col=t=>FASES[t.f][1];
+const star=(c,f)=>`<svg viewBox="0 0 24 24"><path d="M12 1.8l2.6 7.1 7.5.3-5.9 4.7 2.1 7.3L12 17 5.7 21.2l2.1-7.3-5.9-4.7 7.5-.3z" fill="${f?c:"var(--s1)"}" stroke="${c}" stroke-width="1.6"/></svg>`;
+const sb=t=>`<button class="sb ${t.s.replace(" ","")}" style="--c:${col(t)}" data-cy="${t.id}" title="${STL[t.s]}: clique para avançar" aria-label="Status ${STL[t.s]}, avançar"></button>`;
+function toast(m){const e=document.getElementById("toast");e.textContent=m;e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",2400)}
+let svMsg="Salvo neste navegador";
+function ch(fn){hist.push(JSON.stringify(S));if(hist.length>30)hist.shift();fn();render();queue()}
+function queue(){svMsg="Salvando…";paintSv();clearTimeout(saveT);saveT=setTimeout(save,800)}
+function paintSv(){const e=document.getElementById("sv");if(e)e.textContent=svMsg}
+async function save(){saveT=null;if(saving){again=true;return}saving=true;S.at=Date.now();const json=JSON.stringify(S);try{localStorage.setItem("cme4",json)}catch(e){}
+ try{if(ref){await ref.set({json,at:Date.now()});svMsg="Salvo na nuvem"}else svMsg="Salvo neste navegador"}catch(e){svMsg="Sem nuvem; salvo neste navegador"}
+ saving=false;paintSv();if(again){again=false;save()}}
+function setS(id,s){const t=byId(id);if(!t||t.s===s)return;ch(()=>t.s=s);if(s==="feito")toast("Feito: "+t.t)}
+function side(){const lt=S.tarefas.filter(late).length,hr=S.riscos.filter(r=>r.s==="aberto"&&sev(r)>=6).length,badge={plano:lt,gestao:hr};
+ return `<aside class="side"><div class="brand">Criar minha empresa<small>inteligência institucional</small></div>
+ <div class="day"><button data-a="dm" aria-label="Dia anterior" ${S.d0?"disabled":""}>−</button><label for="dia">dia <input id="dia" type="number" min="0" value="${dayNow()}" ${S.d0?"disabled":""}></label><button data-a="dp" aria-label="Próximo dia" ${S.d0?"disabled":""}>+</button></div>
+ <nav>${VIEWS.map(([k,n])=>`<button data-v="${k}" aria-current="${k===view}">${n}${badge[k]?`<em title="${k==="plano"?"atrasadas":"riscos altos"}">${badge[k]}</em>`:""}</button>`).join("")}</nav>
+ <div class="foot"><button class="ghost" data-a="undo" ${hist.length?"":"disabled"}>Desfazer</button><span class="sv" id="sv">${svMsg}</span></div></aside>`}
+function vPainel(){const n=dayNow(),A=active(),dn=A.filter(t=>t.s==="feito").length,lt=S.tarefas.filter(late).length,cost=S.orc.reduce((a,o)=>a+Number(o.v||0),0);
+ const wk=wkKey(today()),hw=S.log.filter(l=>+wkKey(l.d)===+wk).reduce((a,l)=>a+l.m,0)/60;
+ const figs=[[Math.round(pct(S.tarefas)*100)+"%","concluído"],[dn+"/"+A.length,"tarefas feitas"],[fmtH(hw)+" h","nesta semana · meta "+fmtH(S.meta)],["Dia "+n,lt?`<span class="lt">${lt} atrasada${lt>1?"s":""}</span>`:"em dia"],[brl(cost),"orçamento do 1º ano"]];
+ const M=S.marcos.map(m=>{const t=byId(m.task);return t?{m,t,x:fim(t)}:null}).filter(Boolean).sort((a,b)=>a.x-b.x);
+ let prev=-1;const route=M.map(o=>{const L=S.tarefas.filter(t=>fim(t)<=o.x&&fim(t)>prev);prev=o.x;const p=o.t.s==="feito"?1:pct(L),c=o.t.s==="espera"?"var(--mute)":"var(--acc)";
+  return `<button class="stn" data-ed="${o.t.id}" style="--p:${Math.round(p*100)}%"><div class="tr"></div><div class="fi" style="width:${Math.round(p*100)}%"></div>${star(c,o.t.s==="feito")}<b>${esc(o.m.t)}</b><span>dia ${o.x} · ${o.t.s==="espera"?"em espera":Math.round(p*100)+"%"}</span></button>`}).join("");
+ const win=t=>n>=t.i&&n<=fim(t),now=S.tarefas.filter(t=>t.s!=="feito"&&t.s!=="espera").sort((a,b)=>(b.s==="fazendo")-(a.s==="fazendo")||late(b)-late(a)||win(b)-win(a)||a.i-b.i).slice(0,6);
+ return `<p class="obj"><b>Objetivo:</b> ${esc(S.obj)}</p><div class="figs">${figs.map(f=>`<div class="fg"><b>${f[0]}</b><small>${f[1]}</small></div>`).join("")}</div>
+ <div class="route">${route}</div>
+ <div class="pan"><h2>Agora</h2><ul class="list">${now.map(t=>`<li class="it">${sb(t)}<span class="nm" data-ed="${t.id}" role="button" tabindex="0">${esc(t.t)}<small>${FASES[t.f][0]} · dias ${t.i}–${fim(t)}${late(t)?' · <span class="late">atrasada</span>':soon(t)?' · <span class="soon">esta semana</span>':""}</small></span><button class="ghost" data-log="${t.id}">+ sessão</button></li>`).join("")||'<li class="it"><span></span><span class="mut">Nada pendente.</span></li>'}</ul></div>`}
+const chips=()=>`<div class="chips">${Object.entries(FASES).map(([k,[n,c]])=>`<button class="chip" style="--c:${c}" data-fil="${k}" aria-pressed="${fil.has(k)}"><i></i>${n}</button>`).join("")}</div>`;
+function vPlano(){return `<div class="tools"><div class="seg"><button data-mode="g" aria-pressed="${mode==="g"}">Cronograma</button><button data-mode="k" aria-pressed="${mode==="k"}">Quadro</button></div>${chips()}<button class="ghost" data-a="tsv" style="margin-left:auto">Copiar como planilha</button></div>${mode==="g"?gantt():kanban()}`}
+function gantt(){const T=S.tarefas.filter(vis),n=dayNow(),max=Math.ceil(Math.max(...S.tarefas.map(fim),n+7)/10)*10,pc=x=>(x/max*100).toFixed(2)+"%";
+ let tk="";for(let x=10;x<=max;x+=10)tk+=`<span class="tk" style="left:${pc(x)};${x===max?"transform:translateX(-100%)":""}">${x===max?"dia "+x:x}</span>`;
+ const ms=S.marcos.map(m=>{const t=byId(m.task);return t?{m,t,x:fim(t)}:null}).filter(Boolean).sort((a,b)=>a.x-b.x);
+ const msH=ms.map((o,i)=>`<span class="ms ${o.x/max>.75?"r":""}" style="left:${pc(o.x)};top:${i%2?28:4}px" data-ed="${o.t.id}" title="${esc(o.m.t)}: dia ${o.x}">${star(o.t.s==="espera"?"var(--mute)":"var(--acc)",o.t.s==="feito")}${esc(o.m.t)}</span>`).join("");
+ let rows="";for(const k of Object.keys(FASES)){const L=T.filter(t=>t.f===k).sort((a,b)=>a.i-b.i);if(!L.length)continue;const a=Math.min(...L.map(t=>t.i)),b=Math.max(...L.map(fim));
+  rows+=`<div class="ph" style="--c:${FASES[k][1]}"><i></i>${FASES[k][0]}<span>dias ${a}–${b} · ${Math.round(pct(L)*100)}%</span></div>`+L.map(t=>`<div class="row ${t.s==="feito"?"done":""}"><div class="t">${sb(t)}<span data-ed="${t.id}" role="button" tabindex="0">${esc(t.t)}</span></div><div class="trk"><div class="b ${t.s.replace(" ","")} ${late(t)?"lt":""}" data-ed="${t.id}" style="--c:${col(t)};left:${pc(t.i)};width:${pc(t.d)}" title="dias ${t.i}–${fim(t)}"></div></div></div>`).join("")}
+ return `<div class="scroll"><div class="gantt"><div class="now" style="left:calc(16px + var(--lab) + (100% - 32px - var(--lab)) * ${(n/max).toFixed(4)})"><span>hoje</span></div><div class="axis"><div></div><div class="trk">${tk}</div></div><div class="mrow"><div class="l">Marcos</div><div class="trk">${msH}</div></div>${rows||'<p class="mut">Nada nesta frente.</p>'}</div></div>`}
+function kanban(){const T=S.tarefas.filter(vis),fz=S.tarefas.filter(t=>t.s==="fazendo").length,over=fz>WIP;
+ const card=t=>{const ci=COLS.indexOf(t.s);return `<div class="kc" draggable="true" tabindex="0" data-ed="${t.id}" data-id="${t.id}" style="--c:${col(t)}">${esc(t.t)}<div class="m"><span>${FASES[t.f][0]} · dias ${t.i}–${fim(t)}</span>${late(t)?'<span class="late">atrasada</span>':soon(t)?'<span class="soon">esta semana</span>':""}<span class="mv"><button data-mv="${t.id}" data-d="-1" ${ci===0?"disabled":""} aria-label="Voltar">◀</button><button data-mv="${t.id}" data-d="1" ${ci===3?"disabled":""} aria-label="Avançar">▶</button></span></div></div>`};
+ return `${over?`<p class="wip late">${fz} tarefas em andamento. A regra é no máximo ${WIP}: termine algo antes de puxar outra.</p>`:""}<div class="kb">${COLS.map(s=>{const C=T.filter(t=>t.s===s).sort((a,b)=>late(b)-late(a)||a.i-b.i);return `<section class="col ${s==="fazendo"&&over?"warn":""}" data-col="${s}"><header><h3>${STL[s]}</h3><em>${C.length}</em><button data-a="nova" data-s="${s}" aria-label="Adicionar em ${STL[s]}">+</button></header>${C.map(card).join("")}</section>`}).join("")}</div>`}
+function wkKey(s){const d=pd(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return d}
+function vDiario(){const o=S.tarefas.filter(t=>t.s!=="feito"&&t.s!=="espera").sort((a,b)=>(b.s==="fazendo")-(a.s==="fazendo")||a.i-b.i);
+ const W=[],t0=wkKey(today());for(let i=7;i>=0;i--){const d=new Date(t0);d.setDate(d.getDate()-7*i);W.push(d)}
+ const h=W.map(w=>S.log.filter(l=>+wkKey(l.d)===+w).reduce((a,l)=>a+l.m,0)/60),mx=Math.max(S.meta*1.4,...h);
+ let st=0;for(let i=h.length-1;i>=0;i--){if(h[i]>0)st++;else if(i===h.length-1)continue;else break}
+ const L=[...S.log].sort((a,b)=>b.d.localeCompare(a.d)||b.at-a.at).slice(0,60);
+ return `<div class="g2"><div class="pan"><h2>Registrar sessão</h2><form class="form" id="logf"><label class="f">Data<input type="date" id="ld" value="${today()}" required></label><label class="f">Minutos<input type="number" id="lm" min="5" max="600" step="5" value="45" required></label><label class="f full">Tarefa<select id="lt"><option value="">Geral</option>${o.map(t=>`<option value="${t.id}">${t.s==="fazendo"?"▶ ":""}${esc(t.t)}</option>`).join("")}</select></label><label class="f full">O que fiz, onde parei<input id="ln" maxlength="200"></label><div><button class="pri" type="submit">Registrar</button></div></form></div>
+ <div class="pan"><h2>Horas por semana · meta ${fmtH(S.meta)} h</h2>${W.map((w,i)=>`<div class="wk"><span>${w.getDate()} ${MES[w.getMonth()]}</span><div class="bb"><i class="${h[i]>=S.meta?"ok":""}" style="width:${(h[i]/mx*100).toFixed(1)}%"></i><em style="left:${(S.meta/mx*100).toFixed(1)}%"></em></div><span class="num">${fmtH(h[i])} h</span></div>`).join("")}<p class="mut" style="margin:10px 0 0">${st?`${st} semana${st>1?"s":""} seguida${st>1?"s":""} com trabalho no projeto.`:S.log.length&&h.slice(-3).every(v=>!v)?"Três semanas zeradas: replaneje na retrospectiva.":"Registre a primeira sessão."}</p></div></div>
+ <div class="pan" style="margin-top:16px"><h2>Histórico</h2><div class="scroll"><table><thead><tr><th>Data</th><th class="num">Min</th><th>Tarefa</th><th>Nota</th><th></th></tr></thead><tbody>${L.map(l=>{const t=byId(l.t);return `<tr><td>${pd(l.d).toLocaleDateString("pt-BR")}</td><td class="num">${l.m}</td><td>${esc(t?t.t:"Geral")}</td><td>${esc(l.n)}</td><td><button class="x" data-dl="${l.id}" aria-label="Apagar">×</button></td></tr>`}).join("")||'<tr><td colspan="5" class="mut">Nenhuma sessão ainda.</td></tr>'}</tbody></table></div></div>`}
+const fl=(k,i,f,v,cls="")=>`<textarea rows="1" class="fl ${cls}" data-k="${k}" data-i="${i}" data-f="${f}" aria-label="${f}">${esc(v)}</textarea>`;
+const sl=(k,i,f,o,v,lab)=>`<select data-k="${k}" data-i="${i}" data-f="${f}" aria-label="${lab||f}">${o.map(x=>`<option value="${x}" ${x===v?"selected":""}>${lab?lab+" ":""}${x}</option>`).join("")}</select>`;
+const heat=v=>v>=6?"color-mix(in srgb,var(--red) 30%,var(--s1))":v>=3?"color-mix(in srgb,#e0a800 30%,var(--s1))":"color-mix(in srgb,var(--ok) 18%,var(--s1))";
+function vGestao(){const n=dayNow(),sd=n-S.sprint.d+1;
+ const R=S.riscos.map((r,i)=>({r,i,n:i+1})).sort((a,b)=>(a.r.s==="encerrado")-(b.r.s==="encerrado")||sev(b.r)-sev(a.r));
+ let mx='<div></div>'+I3.map(x=>`<div style="text-align:center">impacto ${x}</div>`).join("");
+ for(let p=2;p>=0;p--){mx+=`<div style="align-self:center;text-align:right">prob. ${P3[p]}</div>`;for(let i=0;i<3;i++)mx+=`<div class="c" style="background:${heat((p+1)*(i+1))}">${R.filter(o=>o.r.s!=="encerrado"&&P3.indexOf(o.r.p)===p&&I3.indexOf(o.r.i)===i).map(o=>`<span class="n">${o.n}</span>`).join("")}</div>`}
+ const g=GATE.filter(([k])=>S.gate[k]).length,okG=S.gate.n&&S.gate.c&&S.gate.o&&(S.gate.p||S.gate.r);
+ const tot=S.orc.reduce((a,o)=>a+Number(o.v||0),0),pg=S.orc.filter(o=>o.pg).reduce((a,o)=>a+Number(o.v||0),0);
+ return `<div class="pan"><h2>Sprint de 14 dias</h2><div class="cyc"><div><b>Planejar</b>Domingo, 15 min: escolher até ${WIP} tarefas.</div><div><b>Executar</b>Noites curtas e fim de semana. Registre no Diário.</div><div><b>Revisar</b>Dia 14: o que ficou pronto?</div><div><b>Retrospectiva</b>Bom, melhorar, uma ação.</div></div>
+ <div class="g2"><div class="form"><label class="f">Sprint nº<input type="number" min="1" id="sn" value="${S.sprint.n}"></label><label class="f">Começou no dia<input type="number" min="0" id="sd" value="${S.sprint.d}"></label><label class="f full">Objetivo<input id="so" maxlength="160" value="${esc(S.sprint.o)}"></label><p class="mut full" style="margin:0">Dia ${Math.max(1,sd)} de 14 da sprint ${S.sprint.n}.${sd>=14?" Hora de fechar.":""}</p></div>
+ <form class="form" id="rtf"><label class="f full">Foi bem<input id="rb" maxlength="160"></label><label class="f full">Melhorar<input id="rm" maxlength="160"></label><label class="f full">Ação<input id="ra" maxlength="160"></label><div><button class="ghost" type="submit">Fechar sprint</button></div></form></div>
+ ${S.retros.length?`<details style="margin-top:10px"><summary>Retrospectivas anteriores (${S.retros.length})</summary><ul class="list">${[...S.retros].reverse().map(r=>`<li class="it" style="grid-template-columns:1fr"><span><b>Sprint ${r.n}</b> · dia ${r.d}<small>Bem: ${esc(r.b)} · Melhorar: ${esc(r.m)} · Ação: ${esc(r.a)}</small></span></li>`).join("")}</ul></details>`:""}</div>
+ <div class="g2" style="margin-top:16px"><div class="pan"><h2>Riscos</h2><div class="mx">${mx}</div>${R.map(({r,i,n})=>`<div class="ri" style="${r.s==="encerrado"?"opacity:.5":""}"><span class="n" style="background:${heat(sev(r))}">${n}</span><div>${fl("riscos",i,"r",r.r,"big")}${fl("riscos",i,"m",r.m,"sm")}<div class="ctl">${sl("riscos",i,"p",P3,r.p,"prob.")}${sl("riscos",i,"i",I3,r.i,"impacto")}${sl("riscos",i,"s",["aberto","controlado","encerrado"],r.s)}</div></div><button class="x" data-del="riscos" data-i="${i}" aria-label="Remover">×</button></div>`).join("")}<button class="add" data-add="riscos">+ Risco</button></div>
+ <div style="display:grid;gap:16px"><div class="pan"><h2>Abrir o CNPJ agora?</h2><ul class="list gate">${GATE.map(([k,v])=>`<li><input type="checkbox" id="g-${k}" data-g="${k}" ${S.gate[k]?"checked":""}><label for="g-${k}">${v}</label></li>`).join("")}</ul>${okG?'<span class="verdict" style="background:var(--ok);color:var(--on)">Pode abrir: tire a frente Jurídico de espera</span>':`<span class="verdict" style="background:var(--s2)">Ainda não (${g}/5). Nome, contrato e oferta são obrigatórios.</span>`}</div>
+ <div class="pan"><h2>Orçamento</h2><div class="tot"><b>${brl(tot)}</b><span class="mut">previsto · ${brl(pg)} pago</span></div><div class="pb"><i style="width:${tot?(pg/tot*100).toFixed(1):0}%"></i></div>${S.orc.map((o,i)=>`<div class="oi"><input type="checkbox" data-k="orc" data-i="${i}" data-f="pg" ${o.pg?"checked":""} aria-label="Pago">${fl("orc",i,"t",o.t,o.pg?"sm":"")}<input class="fl val" type="number" min="0" data-k="orc" data-i="${i}" data-f="v" value="${Number(o.v)||0}" aria-label="Valor"><button class="x" data-del="orc" data-i="${i}" aria-label="Remover">×</button></div>`).join("")}<button class="add" data-add="orc">+ Item</button></div></div></div>
+ <div class="g2" style="margin-top:16px"><div class="pan"><h2>Decisões</h2>${S.decisoes.map((d,i)=>`<div class="ri" style="grid-template-columns:56px minmax(0,1fr) auto"><input class="fl" style="text-align:center;font-weight:600" data-k="decisoes" data-i="${i}" data-f="dia" value="${esc(d.dia)}" aria-label="Dia"><div>${fl("decisoes",i,"d",d.d,"big")}${fl("decisoes",i,"w",d.w,"sm")}</div><button class="x" data-del="decisoes" data-i="${i}" aria-label="Remover">×</button></div>`).join("")}<button class="add" data-add="decisoes">+ Decisão</button></div>
+ <div style="display:grid;gap:16px"><div class="pan"><h2>Regras</h2>${S.regras.map((r,i)=>`<div class="ri" style="grid-template-columns:minmax(0,1fr) auto;padding:4px 0">${fl("regras",i,"t",r.t)}<button class="x" data-del="regras" data-i="${i}" aria-label="Remover">×</button></div>`).join("")}<button class="add" data-add="regras">+ Regra</button></div>
+ ${sim()}<div class="pan"><details><summary>Ajustes e backup</summary><div class="form" style="margin:10px 0"><label class="f full">Objetivo<textarea id="aobj">${esc(S.obj)}</textarea></label><label class="f">Meta semanal (h)<input type="number" id="ameta" min="1" max="40" step="0.5" value="${S.meta}"></label><label class="f">Contar dias a partir de<input type="date" id="ad0" value="${esc(S.d0)}"></label><p class="mut full" style="margin:0">Com data, o dia avança sozinho. Sem data, você avança pela barra lateral.</p></div><textarea id="bk" class="in" rows="3" aria-label="Backup em JSON" style="padding:8px"></textarea><div class="btns" style="margin-top:8px"><button class="ghost" data-a="copy">Copiar dados</button><button class="ghost" data-a="imp">Importar</button><button class="ghost" data-a="reset">Plano original</button></div></details></div></div></div>`}
+function sim(){const m=S.sim,base=m.h*m.vh,pr=base*(1+m.mg/100)/(1-m.imp/100);
+ return `<div class="pan"><h2>Quanto cobrar</h2><div class="form"><label class="f">Horas do trabalho<input type="number" min="1" data-sim="h" value="${m.h}"></label><label class="f">Valor da hora (R$)<input type="number" min="0" step="10" data-sim="vh" value="${m.vh}"></label><label class="f">Margem (%)<input type="number" min="0" max="300" data-sim="mg" value="${m.mg}"></label><label class="f">Imposto (%)<select data-sim="imp"><option value="6" ${m.imp==6?"selected":""}>6% (Anexo III, Fator R)</option><option value="15.5" ${m.imp==15.5?"selected":""}>15,5% (Anexo V)</option></select></label></div><div class="tot" style="margin-top:12px"><b>${brl(pr)}</b><span class="mut">preço sugerido · ${brl(base)} de horas + ${brl(base*m.mg/100)} de margem + ${brl(pr*m.imp/100)} de imposto</span></div></div>`}
+function render(){const V={painel:vPainel,plano:vPlano,diario:vDiario,gestao:vGestao}[view];
+ const act=view==="plano"||view==="painel"?'<button class="pri" data-a="nova">Nova tarefa</button>':"";
+ const up=S.at?new Date(S.at):null;
+ root.innerHTML=`<div class="app">${side()}<main><div class="head"><h1>${VIEWS.find(v=>v[0]===view)[1]}</h1>${act}</div>${V()}<footer class="ft">Painel interno · v4${up?` · atualizado em ${up.toLocaleDateString("pt-BR")} às ${up.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}`:""} · custos e prazos legais de referência: dez/2026 (estrutura_empresa_v2.md)</footer></main></div>`;
+ root.querySelectorAll("textarea.fl").forEach(grow);const bk=document.getElementById("bk");if(bk)bk.value=JSON.stringify(S)}
+function grow(t){t.style.height="auto";t.style.height=t.scrollHeight+"px"}
+function openDlg(id,st){edit=id;const n=!id,t=id?byId(id):{id:Math.max(0,...S.tarefas.map(x=>x.id))+1,f:[...fil][0]||"F",t:"",i:dayNow(),d:5,dep:[],s:st||"a fazer",n:""};if(!t)return;
+ const h=id?hrsT(id):0;document.getElementById("dlg").innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="hd" style="--c:${FASES[t.f][1]}"><div class="mut">${n?"Nova tarefa":"#"+t.id+" · "+FASES[t.f][0]+" · dias "+t.i+"–"+fim(t)+(h?" · "+fmtH(h)+" h registradas":"")}</div><h2 id="dt">${esc(t.t||"Nova tarefa")}</h2></div>
+ <form class="bd" id="dlgf">${n?"":`<div class="stt" role="group" aria-label="Status">${COLS.map(s=>`<button type="button" data-set="${s}" aria-pressed="${t.s===s}">${STL[s]}</button>`).join("")}</div>`}
+ <div class="form"><label class="f full">Título<input id="et" value="${esc(t.t)}" required maxlength="160"></label><label class="f">Frente<select id="ef">${Object.entries(FASES).map(([k,[nm]])=>`<option value="${k}" ${t.f===k?"selected":""}>${nm}</option>`).join("")}</select></label><label class="f">Começa no dia<input id="ei" type="number" min="0" value="${t.i}"></label><label class="f">Dura (dias)<input id="ed" type="number" min="1" value="${t.d}"></label><label class="f">Depende de<input id="edp" value="${esc(t.dep.join(", "))}" placeholder="3, 5"></label><label class="f full">Notas<textarea id="en">${esc(t.n)}</textarea></label></div>
+ ${n?"":`<div class="btns"><input class="in" id="em" type="number" min="5" max="600" step="5" value="45" style="width:6em" aria-label="Minutos"><span class="mut">min hoje</span><button type="button" class="ghost" data-a="slog">Registrar sessão</button></div>`}
+ <div class="btns">${n?"":`<button type="button" class="ghost" data-a="delt">Excluir</button>`}<span class="sp"></span><button type="button" class="ghost" data-a="close">Fechar</button><button type="submit" class="pri">Salvar</button></div></form></div>`;
+ document.getElementById("dlg").classList.add("on");if(n)setTimeout(()=>document.getElementById("et").focus(),30)}
+const closeDlg=()=>{document.getElementById("dlg").classList.remove("on");edit=null};
+function addLog(t,m,n,d){ch(()=>{S.log.push({id:"l"+Date.now(),d:d||today(),m,t:t?+t:null,n,at:Date.now()});const x=t&&byId(+t);if(x&&x.s==="a fazer")x.s="fazendo"});toast("Sessão registrada")}
+document.body.insertAdjacentHTML("beforeend",'<div class="dlg" id="dlg"></div><div class="toast" id="toast" role="status"></div>');
+const dlg=document.getElementById("dlg");
+dlg.addEventListener("submit",e=>{e.preventDefault();const g=x=>document.getElementById(x).value,id=edit||Math.max(0,...S.tarefas.map(x=>x.id))+1;
+ const v={t:g("et").trim()||"Sem título",f:g("ef"),i:Math.max(0,+g("ei")||0),d:Math.max(1,+g("ed")||1),dep:g("edp").split(/[,; ]+/).map(Number).filter(x=>x&&x!==id),n:g("en")};
+ ch(()=>{if(edit)Object.assign(byId(edit),v);else S.tarefas.push(Object.assign({id,s:"a fazer"},v))});closeDlg();toast("Salvo")});
+dlg.addEventListener("click",e=>{if(e.target===dlg)closeDlg()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&dlg.classList.contains("on"))closeDlg();if((e.key==="Enter"||e.key===" ")&&e.target.matches("[role=button][data-ed],.kc")){e.preventDefault();openDlg(+e.target.dataset.ed)}});
+document.addEventListener("click",async e=>{const q=s=>e.target.closest(s);let el;
+ if(el=q("[data-set]")){const id=edit;setS(id,el.dataset.set);openDlg(id);return}
+ if(el=q("[data-cy]")){const t=byId(+el.dataset.cy);setS(t.id,{"a fazer":"fazendo","fazendo":"feito","espera":"fazendo","feito":"a fazer"}[t.s]);return}
+ if(el=q("[data-mv]")){const t=byId(+el.dataset.mv),s=COLS[COLS.indexOf(t.s)+ +el.dataset.d];if(s)setS(t.id,s);return}
+ if(el=q("[data-log]")){view="diario";render();const s=document.getElementById("lt");if(s){s.value=el.dataset.log;document.getElementById("ln").focus()}return}
+ if(el=q("[data-v]")){view=el.dataset.v;history.replaceState(null,"","#"+view);render();window.scrollTo(0,0);return}
+ if(el=q("[data-mode]")){mode=el.dataset.mode;render();return}
+ if(el=q("[data-fil]")){const k=el.dataset.fil;fil.has(k)?fil.delete(k):fil.add(k);render();return}
+ if(el=q("[data-ed]")){openDlg(+el.dataset.ed);return}
+ if(el=q("[data-dl]")){ch(()=>S.log=S.log.filter(l=>l.id!==el.dataset.dl));return}
+ if(el=q("[data-del]")){const k=el.dataset.del,i=+el.dataset.i;ch(()=>S[k].splice(i,1));toast("Removido. Use Desfazer se foi engano.");return}
+ if(el=q("[data-add]")){const k=el.dataset.add;ch(()=>S[k].push({riscos:{r:"Novo risco",p:"média",i:"médio",m:"Como reduzir",s:"aberto"},decisoes:{dia:String(dayNow()),d:"Nova decisão",w:"Motivo"},orc:{t:"Novo item",v:0,pg:false},regras:{t:"Nova regra"}}[k]));return}
+ if(!(el=q("[data-a]")))return;const a=el.dataset.a;
+ if(a==="nova")openDlg(null,el.dataset.s);else if(a==="close")closeDlg();
+ else if(a==="delt"){const id=edit;ch(()=>{S.tarefas=S.tarefas.filter(t=>t.id!==id);S.tarefas.forEach(t=>t.dep=t.dep.filter(d=>d!==id))});closeDlg();toast("Tarefa excluída. Use Desfazer se foi engano.")}
+ else if(a==="slog"){const m=Math.round(+document.getElementById("em").value);const id=edit;if(m){addLog(id,m,"");openDlg(id)}}
+ else if(a==="dm")ch(()=>S.dia=Math.max(0,S.dia-1));else if(a==="dp")ch(()=>S.dia++);
+ else if(a==="undo"){if(!hist.length)return;S=JSON.parse(hist.pop());render();queue();toast("Desfeito")}
+ else if(a==="tsv"){const rows=[["#","Tarefa","Frente","Status","Início (dia)","Fim (dia)","Depende de","Notas"]].concat(S.tarefas.map(t=>[t.id,t.t,FASES[t.f][0],STL[t.s],t.i,fim(t),t.dep.join(", "),t.n])).map(r=>r.map(c=>String(c??"").replace(/[\t\n]/g," ")).join("\t")).join("\n");try{await navigator.clipboard.writeText(rows);toast("Copiado. Cole numa planilha.")}catch(x){toast("O navegador bloqueou a cópia.")}}
+ else if(a==="copy"){try{await navigator.clipboard.writeText(JSON.stringify(S));toast("Dados copiados")}catch(x){document.getElementById("bk").select();toast("Selecione e copie")}}
+ else if(a==="imp"){try{const o=JSON.parse(document.getElementById("bk").value);if(!o||!Array.isArray(o.tarefas))throw 0;ch(()=>S=norm(o));toast("Importado")}catch(x){toast("JSON inválido")}}
+ else if(a==="reset"){if(Date.now()-(window._rs||0)>4000){window._rs=Date.now();toast("Clique de novo para confirmar (dá para desfazer)");return}ch(()=>S=norm(SEED));toast("Plano original restaurado")}});
+document.addEventListener("input",e=>{if(e.target.matches("textarea.fl"))grow(e.target)});
+document.addEventListener("submit",e=>{if(e.target.id==="logf"){e.preventDefault();const g=x=>document.getElementById(x).value,m=Math.round(+g("lm"));if(m)addLog(g("lt"),m,g("ln").trim(),g("ld"))}
+ else if(e.target.id==="rtf"){e.preventDefault();const g=x=>document.getElementById(x).value.trim();ch(()=>{S.retros.push({n:S.sprint.n,d:dayNow(),b:g("rb"),m:g("rm"),a:g("ra")});S.sprint={n:S.sprint.n+1,d:dayNow(),o:""}});toast("Sprint fechada. Nova sprint aberta")}});
+document.addEventListener("change",e=>{const el=e.target,id=el.id;
+ if(id==="dia"){ch(()=>S.dia=Math.max(0,+el.value||0));return}
+ if(id==="sn"||id==="sd"||id==="so"){ch(()=>{S.sprint={n:+document.getElementById("sn").value||1,d:+document.getElementById("sd").value||0,o:document.getElementById("so").value.trim()}});return}
+ if(id==="aobj"){ch(()=>S.obj=el.value.trim());return}
+ if(id==="ameta"){ch(()=>S.meta=Math.max(1,+el.value||6));return}
+ if(id==="ad0"){ch(()=>{if(!el.value)S.dia=dayNow();S.d0=el.value});return}
+ if(el.dataset.sim){ch(()=>S.sim[el.dataset.sim]=Math.max(0,+el.value||0));return}
+ if(el.dataset.g){ch(()=>S.gate[el.dataset.g]=el.checked);return}
+ if(el.dataset.k&&!el.closest("#dlg")){const o=S[el.dataset.k][+el.dataset.i];if(!o)return;const f=el.dataset.f;ch(()=>o[f]=el.type==="checkbox"?el.checked:el.type==="number"?Number(el.value||0):el.value)}});
+document.addEventListener("dragstart",e=>{const k=e.target.closest&&e.target.closest(".kc");if(!k)return;e.dataTransfer.setData("text/plain",k.dataset.id);e.dataTransfer.effectAllowed="move";k.classList.add("drag")});
+document.addEventListener("dragend",()=>document.querySelectorAll(".drag,.over").forEach(x=>x.classList.remove("drag","over")));
+document.addEventListener("dragover",e=>{const c=e.target.closest&&e.target.closest("[data-col]");if(!c)return;e.preventDefault();document.querySelectorAll(".col.over").forEach(x=>x!==c&&x.classList.remove("over"));c.classList.add("over")});
+document.addEventListener("drop",e=>{const c=e.target.closest&&e.target.closest("[data-col]");if(!c)return;e.preventDefault();c.classList.remove("over");setS(+e.dataTransfer.getData("text/plain"),c.dataset.col)});
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(VIEWS.some(v=>v[0]===h)&&h!==view){view=h;render()}});
+render();
+(async()=>{let db=null;try{db=await window.claude?.use?.("db")}catch(e){}
+ if(!db){svMsg="Salvo neste navegador";paintSv();return}
+ ref=db.doc("painel/estado");let first=true;svMsg="Conectando…";paintSv();const tm=setTimeout(()=>{svMsg="Nuvem fora do ar; salvando neste navegador";paintSv()},10000);
+ ref.onSnapshot(snap=>{if(!snap.metadata.fromCache)clearTimeout(tm);if(snap.metadata.hasPendingWrites)return;
+  if(snap.exists){try{const o=JSON.parse(snap.data().json);if(o&&Array.isArray(o.tarefas)){const nx=norm(o);if(first||(!saveT&&!saving&&JSON.stringify(nx)!==JSON.stringify(S))){S=nx;if(!dlg.classList.contains("on"))render()}}}catch(e){}svMsg="Salvo na nuvem"}
+  else if(!snap.metadata.fromCache){svMsg="Salva na nuvem ao editar";if(first)save()}
+  if(!snap.metadata.fromCache)first=false;paintSv()},()=>{clearTimeout(tm);ref=null;svMsg="Salvo neste navegador";paintSv()})})();
+}</script>
+</body></html>

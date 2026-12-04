@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Criar minha empresa</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: escritório pessoal de projeto, enxuto, nada repetido entre telas
    IDEA carta celeste: a rota dos marcos é uma constelação, tarefas são órbitas, o "hoje" é o meridiano
    PICTURE no Painel, a rota de 5 marcos-estrela enchendo de progresso; no Plano, cronograma ou quadro
-   COLOUR papel claro quente e branco, tinta quase preta, laranja vivo como acento; à noite, carvão quente
-   TYPE Red Hat Display 800 + Red Hat Text
+   COLOUR própria: creme quente, faixa laranja com constelação (marca de estrelas), barra lateral carvão, âmbar nos botões principais
+   TYPE Instrument Sans
    LAYOUT barra lateral (dia, navegação, salvamento) + 4 telas: Painel, Plano, Diário, Gestão; no celular a lateral vira topo */
-:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#16130f);--s1:light-dark(#ffffff,#211d18);--s2:light-dark(#f3efe7,#2b261f);--s3:light-dark(#e9e3d7,#373027);--line:light-dark(#e3ddd0,#3d362c);--ink:light-dark(#1a1611,#f5f0e8);--mute:light-dark(#6e665a,#b3a997);--acc:light-dark(#f2541b,#ff7a3d);--red:light-dark(#d4281c,#ff6b5b);--ok:light-dark(#0f9a73,#3ccf9e);--on:#fff}
+:root{color-scheme:light dark;--bg:light-dark(#f6f1ea,#16110e);--s1:light-dark(#ffffff,#211a16);--s2:light-dark(#faf6f0,#2a221d);--s3:light-dark(#f1e8dc,#352a23);--line:light-dark(#e8ddd0,#3d3129);--ink:light-dark(#1d1410,#f7efe8);--mute:light-dark(#6e6058,#bcaea4);--acc:light-dark(#e2470f,#ff7a45);--lime:#ffc94d;--red:light-dark(#d93a3f,#ff6b6b);--ok:light-dark(#0f9a73,#3ccf9e);--on:#fff;--side:light-dark(#22160f,#110c09);--hero:radial-gradient(120% 140% at 100% 0%,#ffb347 0%,rgba(255,179,71,0) 45%),linear-gradient(115deg,#c2330a 0%,#ec4f14 50%,#ff7a2f 100%)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);min-height:100%}
-body{font:15px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+body{font:15px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Instrument Sans",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
 h2{font-size:18px;font-weight:800;margin-bottom:12px}
 button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
 button{cursor:pointer;border:0;background:none;border-radius:8px}
@@ -21,38 +21,44 @@ button:disabled{opacity:.35;cursor:default}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 a{color:var(--ink)}
 .app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
-.side{background:var(--s1);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh}
-.brand{font:800 21px/1.1 "Red Hat Display";letter-spacing:-.02em}
-.brand small{display:block;font:500 13px "Red Hat Text";color:var(--mute);margin-top:4px;letter-spacing:0}
-.day{display:flex;align-items:center;background:var(--s2);border-radius:10px;padding:4px}
-.day button{width:40px;height:40px;font-size:20px;color:var(--mute)}
-.day button:hover:not(:disabled){background:var(--s3);color:var(--ink)}
-.day label{flex:1;text-align:center;font-size:13px;color:var(--mute)}
-.day input{width:2.8em;background:none;border:0;text-align:center;font:800 18px "Red Hat Display";-moz-appearance:textfield}
+.side{background:var(--side);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh}
+.brand{font:700 21px/1.1 "Instrument Sans";letter-spacing:-.02em}
+.brand small{display:block;font:500 13px "Instrument Sans";color:#d9c6b8;margin-top:4px;letter-spacing:0}
+.day{display:flex;align-items:center;background:rgba(255,255,255,.1);border-radius:999px;padding:4px}
+.day button{width:40px;height:40px;font-size:20px;color:#d9c6b8;border-radius:999px}
+.day button:hover:not(:disabled){background:rgba(255,255,255,.15);color:#fff}
+.day label{flex:1;text-align:center;font-size:13px;color:#d9c6b8}
+.day input{width:2.8em;background:none;border:0;color:#fff;text-align:center;font:700 18px "Instrument Sans";-moz-appearance:textfield}
 .day input::-webkit-inner-spin-button{display:none}
 nav{display:flex;flex-direction:column;gap:2px}
-nav button{display:flex;justify-content:space-between;align-items:center;min-height:42px;padding:0 12px;color:var(--mute);text-align:left;font-weight:500}
-nav button:hover{background:var(--s2);color:var(--ink)}
-nav button[aria-current=true]{background:var(--s3);color:var(--ink);box-shadow:inset 3px 0 0 var(--acc)}
+nav button{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 14px;color:#e3e1ff;text-align:left;font-weight:500;border-radius:14px;counter-increment:nv}
+nav{counter-reset:nv}
+nav button::before{content:counter(nv);font-size:12px;color:#9e9ad8;margin-right:12px}
+nav button>span{margin-right:auto}
+nav button:hover{background:rgba(255,255,255,.1);color:#fff}
+nav button[aria-current=true]{background:#fff;color:#1d1410;font-weight:600}
+nav button[aria-current=true]::before{color:#e2470f}
 nav em{font-style:normal;font-size:12px;border-radius:20px;padding:1px 8px;background:var(--red);color:var(--on);font-weight:600}
 .foot{margin-top:auto;display:grid;gap:8px}
-.ghost{min-height:36px;padding:0 12px;font-size:13px;color:var(--mute);border:1px solid var(--line)}
+.ghost{min-height:36px;padding:0 14px;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px}
+.side .ghost{color:#e3e1ff;border-color:rgba(255,255,255,.35)}
 .ghost:hover:not(:disabled){color:var(--ink);border-color:var(--mute)}
-.sv{font-size:12px;color:var(--mute)}
-main{padding:26px clamp(16px,3vw,40px) 56px;max-width:1320px;width:100%}
-.head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
-.head h1{font-size:30px;font-weight:800;margin-right:auto}
-.pri{background:var(--acc);color:var(--on);font-weight:600;min-height:40px;padding:0 16px}
+.sv{font-size:12px;color:#d9c6b8}
+main{padding:0 clamp(16px,3vw,40px) 56px;width:100%}
+main>*{max-width:1260px}
+.head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 calc(-1*clamp(16px,3vw,40px)) 22px;max-width:none;padding:30px clamp(16px,3vw,40px) 28px;color:#fff;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27220%27 height=%27140%27%3E%3Cg fill=%27%23fff%27 fill-opacity=%27.55%27%3E%3Ccircle cx=%2724%27 cy=%2730%27 r=%271.6%27/%3E%3Ccircle cx=%2790%27 cy=%2714%27 r=%271%27/%3E%3Ccircle cx=%27150%27 cy=%2756%27 r=%272%27/%3E%3Ccircle cx=%2766%27 cy=%2796%27 r=%271.2%27/%3E%3Ccircle cx=%27196%27 cy=%27118%27 r=%271.4%27/%3E%3Ccircle cx=%27120%27 cy=%27126%27 r=%27.9%27/%3E%3C/g%3E%3Cpath d=%27M24 30L90 14L150 56L196 118M150 56L66 96%27 stroke=%27%23fff%27 stroke-opacity=%27.13%27 fill=%27none%27/%3E%3C/svg%3E"),var(--hero)}
+.head h1{font-size:clamp(30px,3.6vw,42px);font-weight:700;margin-right:auto;color:#fff}
+.pri{background:var(--lime);color:#2a1606;font-weight:700;min-height:42px;padding:0 20px;border-radius:999px}
 .pri:hover{filter:brightness(1.06)}
-.pan{background:var(--s1);border-radius:14px;padding:18px}
+.pan{background:var(--s1);border-radius:18px;padding:20px;box-shadow:0 1px 0 var(--line)}
 .g2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
 .mut{color:var(--mute);font-size:14px}
 .obj{font-size:16px;max-width:70ch;margin:0 0 18px;color:var(--mute)}
 .obj b{color:var(--ink)}
-.figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--s1);border-radius:14px;margin-bottom:18px}
+.figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--s1);border-radius:18px;margin-bottom:18px}
 .fg{padding:14px 16px;border-left:1px solid var(--line)}
 .fg:first-child{border-left:0}
-.fg b{display:block;font:800 clamp(22px,2.6vw,30px)/1.1 "Red Hat Display";white-space:nowrap}
+.fg b{color:var(--acc);display:block;font:700 clamp(22px,2.6vw,30px)/1.1 "Instrument Sans";white-space:nowrap}
 .fg small{color:var(--mute);font-size:13px}
 .fg .lt{color:var(--red)}
 .route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:6px 0 22px}
@@ -60,7 +66,7 @@ main{padding:26px clamp(16px,3vw,40px) 56px;max-width:1320px;width:100%}
 .stn .tr{position:absolute;top:18px;left:0;right:0;height:6px;background:var(--s3);border-radius:3px}
 .stn .fi{position:absolute;top:18px;left:0;height:6px;background:var(--acc);border-radius:3px}
 .stn svg{position:absolute;top:4px;left:-4px;width:34px;height:34px}
-.stn b{display:block;font:700 15px/1.2 "Red Hat Display"}
+.stn b{display:block;font:700 15px/1.2 "Instrument Sans"}
 .stn span{display:block;font-size:13px;color:var(--mute)}
 .list{list-style:none;margin:0;padding:0}
 .it{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
@@ -75,27 +81,27 @@ main{padding:26px clamp(16px,3vw,40px) 56px;max-width:1320px;width:100%}
 .sb.feito{background:var(--c)}
 .sb.feito::after{content:"";width:9px;height:5px;border:solid var(--on);border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
-.seg{display:inline-flex;background:var(--s1);border-radius:10px;padding:3px}
-.seg button{min-height:34px;padding:0 14px;color:var(--mute);font-size:14px}
-.seg button[aria-pressed=true]{background:var(--s3);color:var(--ink)}
+.seg{display:inline-flex;background:var(--s1);border-radius:999px;padding:3px;border:1px solid var(--line)}
+.seg button{min-height:34px;padding:0 16px;color:var(--mute);font-size:14px;border-radius:999px}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{min-height:32px;padding:0 11px;border-radius:20px;font-size:13px;color:var(--mute);background:var(--s1);border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px}
 .chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .chip[aria-pressed=true]{color:var(--ink);border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--s1))}
 .scroll{overflow-x:auto}
-.gantt{--lab:360px;min-width:800px;position:relative;background:var(--s1);border-radius:14px;padding:8px 16px 12px}
+.gantt{--lab:360px;min-width:800px;position:relative;background:var(--s1);border-radius:18px;padding:8px 16px 12px}
 .axis,.row,.mrow{display:grid;grid-template-columns:var(--lab) minmax(0,1fr)}
 .axis{font-size:12px;color:var(--mute);height:30px}
 .trk{position:relative;height:100%}
 .tk{position:absolute;transform:translateX(-50%);white-space:nowrap;top:8px}
 .mrow{height:54px;border-bottom:1px solid var(--line)}
-.mrow .l{font:700 14px "Red Hat Display";align-self:center;color:var(--acc)}
+.mrow .l{font:700 14px "Instrument Sans";align-self:center;color:var(--acc)}
 .ms{position:absolute;display:flex;align-items:center;gap:5px;font-size:12px;white-space:nowrap;transform:translateX(-11px);cursor:pointer}
 .ms svg{width:22px;height:22px;flex:none}
 .ms.r{flex-direction:row-reverse;transform:translateX(calc(-100% + 11px))}
-.ph{font:700 13px "Red Hat Display";padding:14px 0 4px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.ph{font:700 13px "Instrument Sans";padding:14px 0 4px;color:var(--mute);display:flex;align-items:center;gap:8px}
 .ph i{width:8px;height:8px;border-radius:50%;background:var(--c)}
-.ph span{font:500 12px "Red Hat Text"}
+.ph span{font:500 12px "Instrument Sans"}
 .row{min-height:38px;border-radius:8px}
 .row:hover{background:var(--s2)}
 .row .t{font-size:14px;line-height:1.3;padding:6px 14px 6px 4px;display:flex;gap:10px;align-items:center;cursor:pointer}
@@ -108,16 +114,16 @@ main{padding:26px clamp(16px,3vw,40px) 56px;max-width:1320px;width:100%}
 .now span{position:absolute;top:2px;left:4px;font-size:11px;font-weight:600;color:var(--on);background:var(--acc);border-radius:4px;padding:0 5px;white-space:nowrap}
 .wip{margin:0 0 10px}
 .kb{display:grid;grid-template-columns:repeat(4,minmax(230px,1fr));gap:14px;overflow-x:auto;padding-bottom:6px}
-.col{background:var(--s1);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:380px}
+.col{background:var(--s3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:380px}
 .col.over{outline:2px dashed var(--acc);outline-offset:-2px}
 .col.warn{box-shadow:inset 0 0 0 2px var(--red)}
 .col header{display:flex;align-items:center;gap:8px;padding:2px 2px 6px}
 .col h3{font-size:15px;font-weight:700}
 .col header em{font-style:normal;font-size:12px;color:var(--mute)}
 .col header button{margin-left:auto;width:32px;height:32px;color:var(--mute);font-size:20px}
-.kc{background:var(--s2);border-radius:10px;padding:10px 12px 10px 14px;cursor:grab;position:relative;font-size:14px;line-height:1.35}
+.kc{background:var(--s1);border-radius:12px;box-shadow:0 1px 2px rgba(18,15,51,.08);padding:10px 12px 10px 14px;cursor:grab;position:relative;font-size:14px;line-height:1.35}
 .kc::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--c)}
-.kc:hover{background:var(--s3)}
+.kc:hover{box-shadow:0 0 0 2px var(--acc)}
 .kc.drag{opacity:.35}
 .kc .m{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--mute)}
 .kc .mv{margin-left:auto;display:flex;gap:2px}
@@ -158,29 +164,30 @@ th{font-size:12px;color:var(--mute);font-weight:500}
 .add{min-height:40px;width:100%;color:var(--mute);border:1px dashed var(--line);margin-top:8px}
 .add:hover{color:var(--ink);border-color:var(--mute)}
 .tot{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;margin-bottom:6px}
-.tot b{font:800 24px "Red Hat Display"}
+.tot b{font:700 24px "Instrument Sans"}
 .pb{height:8px;border-radius:4px;background:var(--s2);overflow:hidden;margin:8px 0 6px}
 .pb i{display:block;height:100%;background:var(--ok)}
 .oi{display:grid;grid-template-columns:26px minmax(0,1fr) 6.5em 32px;gap:8px;align-items:center;padding:4px 0}
 .oi input[type=checkbox]{width:20px;height:20px;accent-color:var(--ok)}
 .val{text-align:right;font-variant-numeric:tabular-nums}
 details summary{cursor:pointer;font-weight:600;padding:4px 0}
-.dlg{position:fixed;inset:0;background:rgba(20,16,10,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.dlg{position:fixed;inset:0;background:rgba(18,15,51,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
 .dlg.on{display:flex}
-.box{background:var(--s1);border:1px solid var(--line);border-radius:16px;width:min(580px,100%);max-height:92vh;overflow:auto}
+.box{background:var(--s1);border:1px solid var(--line);border-radius:20px;width:min(580px,100%);max-height:92vh;overflow:auto}
 .box .hd{padding:18px 22px 12px;border-top:6px solid var(--c);border-radius:16px 16px 0 0}
 .box .bd{padding:0 22px 22px;display:grid;gap:14px}
 .box h2{font-size:22px;margin:4px 0 0}
-.stt{display:inline-flex;background:var(--s2);border-radius:10px;padding:3px;flex-wrap:wrap}
-.stt button{min-height:36px;padding:0 12px;color:var(--mute);font-size:14px}
-.stt button[aria-pressed=true]{background:var(--s3);color:var(--ink)}
+.stt{display:inline-flex;background:var(--s2);border-radius:999px;padding:3px;flex-wrap:wrap}
+.stt button{min-height:36px;padding:0 14px;border-radius:999px;color:var(--mute);font-size:14px}
+.stt button[aria-pressed=true]{background:var(--acc);color:#fff}
 .btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .btns .sp{flex:1}
 .ft{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--s3);padding:10px 16px;border-radius:10px;font-size:14px;z-index:10;display:none}
-@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px 16px}nav{grid-column:1/-1;flex-direction:row;overflow-x:auto}nav button{white-space:nowrap;gap:8px;flex:none}nav button[aria-current=true]{box-shadow:inset 0 -3px 0 var(--acc)}.foot{grid-column:1/-1;grid-template-columns:auto auto 1fr;align-items:center}.g2{grid-template-columns:1fr}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.fg:nth-child(4){border-left:0}.fg:nth-child(n+4){border-top:1px solid var(--line)}.gantt{--lab:210px;min-width:680px}}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px 16px}nav{grid-column:1/-1;flex-direction:row;overflow-x:auto}nav button{white-space:nowrap;gap:8px;flex:none}.foot{grid-column:1/-1;grid-template-columns:auto auto 1fr;align-items:center}.g2{grid-template-columns:1fr}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.fg:nth-child(4){border-left:0}.fg:nth-child(n+4){border-top:1px solid var(--line)}.gantt{--lab:210px;min-width:680px}}
 @media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{border-left:0!important;border-top:1px solid var(--line)}.fg:nth-child(-n+2){border-top:0}.fg:nth-child(even){border-left:1px solid var(--line)!important}.route{grid-template-columns:1fr}.stn{padding:2px 0 16px 46px;min-height:58px}.stn .tr,.stn .fi{top:0;left:14px;width:6px!important;height:100%;right:auto}.stn .fi{height:var(--p)}.stn svg{top:0;left:0}.cyc{grid-template-columns:1fr 1fr;row-gap:12px}.head h1{font-size:26px;width:100%}}
 @media(prefers-reduced-motion:no-preference){.box{animation:up .16s ease-out}@keyframes up{from{transform:translateY(10px);opacity:0}}.stn .fi{transition:width .5s}}
+nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 </style></head><body>
 <div id="root"><p style="padding:24px">Criar minha empresa</p></div>
 <script type="application/json" id="seed">{"v": 1, "dia": 0, "tarefas": [{"id": 1, "f": "F", "t": "Checar contrato CLT e código de conduta (exclusividade, conflito de interesses)", "i": 0, "d": 3, "dep": [], "s": "a fazer", "n": "Se o empregador puder ser cliente ou alvo de pesquisa, definir regra de recusa."}, {"id": 2, "f": "F", "t": "Buscar ANTARES e ACRUX no INPI (classes 35, 42 e 45)", "i": 0, "d": 5, "dep": [], "s": "fazendo", "n": "pePI > Marca > Radical. Mandar o PDF para análise."}, {"id": 3, "f": "F", "t": "Escolher o nome final", "i": 5, "d": 3, "dep": [2], "s": "a fazer", "n": "Nome feminino, misterioso, memorável. Aletheia está bloqueada."}, {"id": 4, "f": "F", "t": "Proposta de valor em uma página (problema, público, diferencial)", "i": 3, "d": 7, "dep": [], "s": "a fazer", "n": "Público: terceiro setor e setor público; secundário: empresas que vendem ao governo."}, {"id": 5, "f": "F", "t": "Definir os 3 serviços do cardápio (triagem, dossiê, monitoramento)", "i": 7, "d": 7, "dep": [4], "s": "a fazer", "n": ""}, {"id": 6, "f": "Q", "t": "Revisar o Protocolo PIA v1.1 para uso com cliente", "i": 0, "d": 10, "dep": [], "s": "a fazer", "n": "protocolo/protocolo_padrao_v1.md"}, {"id": 7, "f": "Q", "t": "Escolher novo case-piloto (organização sem conflito de interesses)", "i": 5, "d": 5, "dep": [], "s": "a fazer", "n": "FGV Projetos não pode ser usada como case."}, {"id": 8, "f": "Q", "t": "Executar o case-piloto completo com o protocolo", "i": 10, "d": 20, "dep": [7], "s": "a fazer", "n": ""}, {"id": 9, "f": "Q", "t": "Fechar modelo de relatório e ficha de caso", "i": 25, "d": 7, "dep": [8], "s": "a fazer", "n": "protocolo/modelo_relatorio.md"}, {"id": 10, "f": "M", "t": "Depositar a marca no INPI", "i": 8, "d": 5, "dep": [3], "s": "a fazer", "n": "Como pessoa física agora, ou como ME depois do CNPJ (desconto)."}, {"id": 11, "f": "M", "t": "Registrar domínio .com.br e e-mail profissional", "i": 8, "d": 3, "dep": [3], "s": "a fazer", "n": ""}, {"id": 12, "f": "M", "t": "Logo e identidade visual básica", "i": 13, "d": 14, "dep": [10], "s": "a fazer", "n": "Ideias: coruja de Minerva, estrela, prisma."}, {"id": 13, "f": "O", "t": "Precificar os 3 serviços (horas × valor-hora + margem)", "i": 14, "d": 7, "dep": [5], "s": "a fazer", "n": ""}, {"id": 14, "f": "O", "t": "Modelo de proposta comercial", "i": 21, "d": 5, "dep": [13], "s": "a fazer", "n": ""}, {"id": 15, "f": "O", "t": "Modelo de contrato de prestação de serviço com cláusula LGPD", "i": 21, "d": 10, "dep": [13], "s": "a fazer", "n": ""}, {"id": 16, "f": "J", "t": "Contratar contador (opção pelo Simples no ato do CNPJ)", "i": 30, "d": 5, "dep": [], "s": "espera", "n": "Guardado: estrutura_empresa/estrutura_empresa_v2.md"}, {"id": 17, "f": "J", "t": "Consulta de viabilidade na Prefeitura de São Paulo", "i": 35, "d": 3, "dep": [16], "s": "espera", "n": ""}, {"id": 18, "f": "J", "t": "Registro na JUCESP, CNPJ e opção pelo Simples (SLU)", "i": 38, "d": 7, "dep": [17], "s": "espera", "n": ""}, {"id": 19, "f": "J", "t": "CCM, e-CNPJ, conta PJ e emissor de NFS-e", "i": 45, "d": 7, "dep": [18], "s": "espera", "n": ""}, {"id": 20, "f": "J", "t": "Parecer LGPD com advogado", "i": 30, "d": 15, "dep": [], "s": "espera", "n": "Base: legítimo interesse; só atuação pública e profissional."}, {"id": 21, "f": "P", "t": "Página no LinkedIn e perfil pessoal reposicionado", "i": 20, "d": 5, "dep": [3], "s": "a fazer", "n": ""}, {"id": 22, "f": "P", "t": "Site de uma página (serviços, método, contato)", "i": 27, "d": 14, "dep": [11, 12], "s": "a fazer", "n": ""}, {"id": 23, "f": "P", "t": "Primeiro texto da newsletter Cabeça de Minerva", "i": 30, "d": 10, "dep": [8], "s": "a fazer", "n": ""}, {"id": 24, "f": "C", "t": "Lista de 30 contatos (ex-colegas da B3, advogados, compliance, ONGs)", "i": 14, "d": 7, "dep": [], "s": "a fazer", "n": ""}, {"id": 25, "f": "C", "t": "Oferecer 3 triagens-piloto com desconto em troca de depoimento", "i": 31, "d": 21, "dep": [13, 24], "s": "a fazer", "n": ""}, {"id": 26, "f": "C", "t": "Coletar depoimentos e atestados de capacidade técnica", "i": 52, "d": 14, "dep": [25], "s": "a fazer", "n": "Atestados contam em licitação."}, {"id": 27, "f": "C", "t": "Cadastro no SICAF e no PNCP", "i": 52, "d": 5, "dep": [19], "s": "espera", "n": "Depende do CNPJ."}, {"id": 28, "f": "C", "t": "Fechar o primeiro contrato pago", "i": 60, "d": 30, "dep": [25], "s": "a fazer", "n": ""}], "marcos": [{"t": "Nome definido", "task": 3}, {"t": "Case-piloto concluído", "task": 8}, {"t": "Oferta pronta para vender", "task": 15}, {"t": "Empresa aberta (CNPJ ativo)", "task": 19}, {"t": "Primeiro cliente pagante", "task": 28}], "riscos": [{"r": "Nome bloqueado no INPI", "p": "média", "i": "alto", "m": "Manter dois candidatos e só investir em logo depois da busca.", "s": "aberto"}, {"r": "Conflito com o empregador CLT", "p": "média", "i": "alto", "m": "Ler contrato e código de conduta; recusar clientes ligados ao empregador.", "s": "aberto"}, {"r": "Risco jurídico ou de reputação ao pesquisar pessoas", "p": "média", "i": "alto", "m": "Parecer LGPD, só atuação pública e profissional, seguir o protocolo.", "s": "aberto"}, {"r": "Poucos contatos para os primeiros clientes", "p": "alta", "i": "alto", "m": "Triagens-piloto, parcerias com advogados e compliance, conteúdo.", "s": "aberto"}, {"r": "Pouco tempo livre por causa do emprego", "p": "alta", "i": "médio", "m": "Reservar blocos fixos por semana e revisar o painel aos domingos.", "s": "aberto"}, {"r": "Falta de um case próprio para mostrar", "p": "média", "i": "médio", "m": "Case-piloto com organização pública e sem conflito.", "s": "aberto"}], "decisoes": [{"dia": "antes", "d": "Categoria do serviço: inteligência institucional", "w": "Termo due diligence rejeitado para comunicação."}, {"dia": "antes", "d": "FGV Projetos fora do portfólio", "w": "Conflito de interesses; os arquivos ficam guardados."}, {"dia": "antes", "d": "Público principal: terceiro setor e setor público", "w": "Empresas que vendem ao governo como público secundário."}, {"dia": "antes", "d": "Aletheia descartada como marca", "w": "Bloqueada no INPI; vira conceito ou manifesto."}, {"dia": "0", "d": "Oficialização jurídica em espera", "w": "Plano guardado (SLU, Simples, Fator R) até o restante amadurecer."}], "orc": [{"t": "Depósito de marca no INPI (1 classe, com desconto)", "v": 142, "pg": false}, {"t": "Domínio .com.br (1 ano)", "v": 40, "pg": false}, {"t": "E-mail profissional (12 meses)", "v": 400, "pg": false}, {"t": "Logo e identidade visual", "v": 800, "pg": false}, {"t": "Hospedagem do site (12 meses)", "v": 300, "pg": false}, {"t": "Registro na JUCESP (ME)", "v": 220, "pg": false}, {"t": "Taxa de fiscalização da Prefeitura de SP (TFE, anual)", "v": 300, "pg": false}, {"t": "Certificado digital e-CNPJ", "v": 200, "pg": false}, {"t": "Contador (12 meses)", "v": 2400, "pg": false}, {"t": "Parecer LGPD com advogado", "v": 1500, "pg": false}], "obj": "Abrir e validar uma consultoria de inteligência institucional: nome e marca protegidos, método testado num case próprio, oferta com preço e os primeiros clientes pagantes, no ritmo de quem tem emprego CLT.", "meta": 6, "regras": [{"t": "No máximo 3 tarefas em Fazendo ao mesmo tempo."}, {"t": "Revisão de 15 minutos todo domingo: atualizar o dia, o quadro e o Diário."}, {"t": "Semana ruim: uma sessão já conta. Três semanas zeradas: replanejar sem culpa."}, {"t": "Pronto = entregável salvo na pasta do projeto, não só a ideia."}, {"t": "Nada de gastar com logo, site ou CNPJ antes de o nome passar no INPI."}], "sprint": {"n": 1, "d": 0, "o": "Checar contrato CLT, buscar ANTARES e ACRUX no INPI e escrever a proposta de valor"}}</script>
@@ -226,7 +233,7 @@ function setS(id,s){const t=byId(id);if(!t||t.s===s)return;ch(()=>t.s=s);if(s===
 function side(){const lt=S.tarefas.filter(late).length,hr=S.riscos.filter(r=>r.s==="aberto"&&sev(r)>=6).length,badge={plano:lt,gestao:hr};
  return `<aside class="side"><div class="brand">Criar minha empresa<small>inteligência institucional</small></div>
  <div class="day"><button data-a="dm" aria-label="Dia anterior" ${S.d0?"disabled":""}>−</button><label for="dia">dia <input id="dia" type="number" min="0" value="${dayNow()}" ${S.d0?"disabled":""}></label><button data-a="dp" aria-label="Próximo dia" ${S.d0?"disabled":""}>+</button></div>
- <nav>${VIEWS.map(([k,n])=>`<button data-v="${k}" aria-current="${k===view}">${n}${badge[k]?`<em title="${k==="plano"?"atrasadas":"riscos altos"}">${badge[k]}</em>`:""}</button>`).join("")}</nav>
+ <nav>${VIEWS.map(([k,n])=>`<button data-v="${k}" aria-current="${k===view}"><span>${n}</span>${badge[k]?`<em title="${k==="plano"?"atrasadas":"riscos altos"}">${badge[k]}</em>`:""}</button>`).join("")}</nav>
  <div class="foot"><button class="ghost" data-a="undo" ${hist.length?"":"disabled"}>Desfazer</button><span class="sv" id="sv">${svMsg}</span></div></aside>`}
 function vPainel(){const n=dayNow(),A=active(),dn=A.filter(t=>t.s==="feito").length,lt=S.tarefas.filter(late).length,cost=S.orc.reduce((a,o)=>a+Number(o.v||0),0);
  const wk=wkKey(today()),hw=S.log.filter(l=>+wkKey(l.d)===+wk).reduce((a,l)=>a+l.m,0)/60;
@@ -283,7 +290,7 @@ function sim(){const m=S.sim,base=m.h*m.vh,pr=base*(1+m.mg/100)/(1-m.imp/100);
 function render(){const V={painel:vPainel,plano:vPlano,diario:vDiario,gestao:vGestao}[view];
  const act=view==="plano"||view==="painel"?'<button class="pri" data-a="nova">Nova tarefa</button>':"";
  const up=S.at?new Date(S.at):null;
- root.innerHTML=`<div class="app">${side()}<main><div class="head"><h1>${VIEWS.find(v=>v[0]===view)[1]}</h1>${act}</div>${V()}<footer class="ft">Painel interno · v4${up?` · atualizado em ${up.toLocaleDateString("pt-BR")} às ${up.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}`:""} · custos e prazos legais de referência: dez/2026 (estrutura_empresa_v2.md)</footer></main></div>`;
+ root.innerHTML=`<div class="app">${side()}<main><div class="head"><h1>${VIEWS.find(v=>v[0]===view)[1]}</h1>${act}</div>${V()}<footer class="ft">Painel interno · v5${up?` · atualizado em ${up.toLocaleDateString("pt-BR")} às ${up.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}`:""} · custos e prazos legais de referência: dez/2026 (estrutura_empresa_v2.md)</footer></main></div>`;
  root.querySelectorAll("textarea.fl").forEach(grow);const bk=document.getElementById("bk");if(bk)bk.value=JSON.stringify(S)}
 function grow(t){t.style.height="auto";t.style.height=t.scrollHeight+"px"}
 function openDlg(id,st){edit=id;const n=!id,t=id?byId(id):{id:Math.max(0,...S.tarefas.map(x=>x.id))+1,f:[...fil][0]||"F",t:"",i:dayNow(),d:5,dep:[],s:st||"a fazer",n:""};if(!t)return;
